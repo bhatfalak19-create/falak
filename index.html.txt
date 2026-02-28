@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Falak — A Mind Like a Storm</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: #0e0e0e;
+    color: #e8e3d9;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    background: linear-gradient(to bottom, #0e0e0e, #1a1a1a);
+    animation: fadeIn 3s ease;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    margin-top: 15px;
+    opacity: 0.6;
+    font-style: italic;
+}
+
+.section {
+    padding: 100px 20px;
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1.5s ease;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.quote {
+    font-size: 1.6rem;
+    margin-bottom: 40px;
+}
+
+button {
+    padding: 12px 30px;
+    background: transparent;
+    border: 1px solid #e8e3d9;
+    color: #e8e3d9;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e8e3d9;
+    color: black;
+}
+
+.letter {
+    margin-top: 40px;
+    display: none;
+    font-size: 1.3rem;
+    line-height: 1.8;
+}
+
+.lightning {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="lightning" id="flash"></div>
+
+<div class="hero">
+    <h1>Falak</h1>
+    <div class="subtitle">Not everyone understands depth.</div>
+</div>
+
+<div class="section">
+    <div class="quote">
+        “Whatever our souls are made of…” — Wuthering Heights
+    </div>
+</div>
+
+<div class="section">
+    <div class="quote">
+        “The darker the night, the brighter the stars.” — Dostoevsky
+    </div>
+</div>
+
+<div class="section">
+    <div class="quote">
+        “I am free, and that is why I am lost.” — Kafka
+    </div>
+    <button onclick="unlock()">Unlock the Hidden Page</button>
+    <div class="letter" id="hiddenLetter">
+        Falak,<br><br>
+        You carry storms in your thoughts and galaxies in your silence.<br>
+        You feel things others only read about.<br><br>
+        Stay intense. Stay curious. Stay beautifully complicated.
+    </div>
+</div>
+
+<script>
+// Scroll reveal
+const sections = document.querySelectorAll('.section');
+window.addEventListener('scroll', () => {
+    sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100){
+            sec.classList.add('visible');
+        }
+    });
+});
+
+// Lightning effect
+function lightning(){
+    const flash = document.getElementById("flash");
+    flash.style.opacity = 0.8;
+    setTimeout(() => flash.style.opacity = 0, 100);
+}
+setInterval(lightning, 8000);
+
+// Unlock letter
+function unlock(){
+    document.getElementById("hiddenLetter").style.display = "block";
+}
+</script>
+
+</body>
+</html>
